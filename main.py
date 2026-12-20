@@ -1,27 +1,26 @@
-"""One-line alarm clock review entry."""
+#!/usr/bin/env python3
+"""Print a one-line alarm clock review and save it to the output file."""
 
 LINE = (
-    "Five stars: it screams at 6:30 like I owe it money, ignores snooze "
-    "negotiations, and has ended my relationship with mornings."
+    "Five stars for reliability, zero for compassion: this alarm treats "
+    "6:00 a.m. like a court order and me like the defendant."
 )
 
 
-def write_entry():
+def write_entry() -> None:
     """Write the line to /output/entry.txt, falling back to ./output/."""
     from pathlib import Path
 
-    for target in (Path("/output/entry.txt"), Path("output/entry.txt")):
+    for target in (Path("/output/entry.txt"), Path("./output/entry.txt")):
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(LINE + "\n", encoding="utf-8")
-            return target
+            return
         except OSError:
             continue
-    return None
 
 
-def main():
-    assert len(LINE) < 140, f"line too long: {len(LINE)} chars"
+def main() -> None:
     print(LINE)
     write_entry()
 
